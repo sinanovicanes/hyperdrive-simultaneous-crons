@@ -6,10 +6,23 @@
 		"deploy": "wrangler deploy",
 		"dev": "wrangler dev --test-scheduled",
 		"start": "wrangler dev --test-scheduled",
+		"seed": "bun run ./scripts/seed.ts",
+		"generate": "drizzle-kit generate --config=./drizzle.config.ts",
+		"push": "drizzle-kit push --config=./drizzle.config.ts",
+		"migrate": "bun run ./scripts/migrate.ts",
 		"cf-typegen": "wrangler types"
 	},
 	"devDependencies": {
+		"@neondatabase/serverless": "^1.0.2",
+		"@types/bun": "^1.3.8",
+		"dotenv": "^17.2.3",
+		"drizzle-kit": "^0.31.8",
 		"typescript": "^5.5.2",
 		"wrangler": "^4.61.1"
+	},
+	"dependencies": {
+		"date-fns": "^4.1.0",
+		"drizzle-orm": "^0.45.1",
+		"postgres": "^3.4.8"
 	}
 }
